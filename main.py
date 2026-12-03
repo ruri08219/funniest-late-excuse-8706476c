@@ -30,6 +30,8 @@ def main() -> None:
     with open(path, "rb") as f:
         back = f.read()
     assert back == data, "read-back bytes differ from written bytes"
+    back_text = back.decode("utf-8")
+    assert back_text == text, "read-back text differs from written text"
     print(f"wrote {len(data)} bytes to {path}")
     print(f"sha256: {hashlib.sha256(data).hexdigest()}")
 
